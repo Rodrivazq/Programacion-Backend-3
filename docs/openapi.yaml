@@ -1,0 +1,170 @@
+openapi: 3.0.3
+info:
+  title: Adoptme Fast API
+  version: 1.0.0
+  description: API mínima (Users, Pets, Adoptions) para proyecto final con Swagger, Testing y Docker.
+servers:
+  - url: http://localhost:3000
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: OK
+  /api/users:
+    get:
+      summary: Listar usuarios
+      responses:
+        '200':
+          description: Usuarios
+    post:
+      summary: Crear usuario
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewUser'
+      responses:
+        '201':
+          description: Creado
+        '400':
+          description: Datos inválidos
+        '409':
+          description: Email duplicado
+  /api/users/{id}:
+    get:
+      summary: Obtener usuario por ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: OK }
+        '404': { description: No encontrado }
+    put:
+      summary: Actualizar usuario
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateUser'
+      responses:
+        '200': { description: OK }
+        '404': { description: No encontrado }
+        '409': { description: Email duplicado }
+    delete:
+      summary: Eliminar usuario
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: OK }
+        '404': { description: No encontrado }
+  /api/pets:
+    get:
+      summary: Listar mascotas
+      responses:
+        '200': { description: OK }
+    post:
+      summary: Crear mascota
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewPet'
+      responses:
+        '201': { description: Creado }
+        '400': { description: Datos inválidos }
+  /api/pets/{id}:
+    get:
+      summary: Obtener mascota
+      parameters: [{ in: path, name: id, required: true, schema: { type: string } }]
+      responses:
+        '200': { description: OK }
+        '404': { description: No encontrado }
+    put:
+      summary: Actualizar mascota
+      parameters: [{ in: path, name: id, required: true, schema: { type: string } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdatePet'
+      responses:
+        '200': { description: OK }
+        '404': { description: No encontrado }
+    delete:
+      summary: Eliminar mascota
+      parameters: [{ in: path, name: id, required: true, schema: { type: string } }]
+      responses:
+        '200': { description: OK }
+        '404': { description: No encontrado }
+  /api/adoptions:
+    get:
+      summary: Listar adopciones
+      responses:
+        '200': { description: OK }
+    post:
+      summary: Crear adopción
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewAdoption'
+      responses:
+        '201': { description: Creado }
+        '400': { description: Datos inválidos }
+        '404': { description: Usuario/Mascota no existen }
+        '409': { description: Mascota ya adoptada }
+  /api/adoptions/{id}:
+    get:
+      summary: Obtener adopción
+      parameters: [{ in: path, name: id, required: true, schema: { type: string } }]
+      responses:
+        '200': { description: OK }
+        '404': { description: No encontrado }
+components:
+  schemas:
+    NewUser:
+      type: object
+      required: [name, email]
+      properties:
+        name: { type: string }
+        email: { type: string, format: email }
+    UpdateUser:
+      type: object
+      properties:
+        name: { type: string }
+        email: { type: string, format: email }
+    NewPet:
+      type: object
+      required: [name, species]
+      properties:
+        name: { type: string }
+        species: { type: string }
+    UpdatePet:
+      type: object
+      properties:
+        name: { type: string }
+        species: { type: string }
+        adopted: { type: boolean }
+    NewAdoption:
+      type: object
+      required: [userId, petId]
+      properties:
+        userId: { type: string }
+        petId: { type: string }

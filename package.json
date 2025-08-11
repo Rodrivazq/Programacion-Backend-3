@@ -1,0 +1,25 @@
+{
+  "name": "adoptme-fastapi",
+  "version": "1.0.0",
+  "description": "API mínima para proyecto final: CRUD de usuarios, mascotas y adopciones con tests, Swagger, Docker y deploy en Railway.",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "test": "cross-env NODE_ENV=test mocha --timeout 10000 \"tests/**/*.test.js\""
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "swagger-ui-express": "^5.0.1",
+    "winston": "^3.10.0",
+    "yamljs": "^0.3.0"
+  },
+  "devDependencies": {
+    "chai": "^4.4.1",
+    "cross-env": "^7.0.3",
+    "mocha": "^10.4.0",
+    "supertest": "^7.0.0"
+  }
+}
