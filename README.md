@@ -102,9 +102,6 @@ http://localhost:3000/api/docs
 ### Health Test Swagger
 ![Health Test](assets/health-test-swagger.png)
 
-### NPM Test
-![NPM Test](assets/npm-test.png)
-
 ---
 
 ## 📄 Licencia
